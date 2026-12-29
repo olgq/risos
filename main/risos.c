@@ -3,8 +3,15 @@
 #include <stdbool.h>
 #include "console.h"
 #include "screen.h"
+#include "cpu.h"
 
 
+const instr_t test_program[] = {
+    {OP_SET,   2, 0},    // set 2 r0
+    {OP_ADD,   3, 0},    // add 3 r0
+    {OP_PRINT, 0, 0},    // print r0
+    {OP_HALT,  0, 0},    // halt
+};
 
 void run_command(const char *line){
     if(line[0] == '\0'){
@@ -22,11 +29,16 @@ void run_command(const char *line){
     else if(strcmp(line, "clear") == 0){
         clear_screen();
     }
-    
+    else if(strcmp(line, "run") == 0){
+        cpu_t cpu = {0};
+        cpu_run(&cpu, test_program, 4);
+    }
     else{
         printf("command unknown: %s\n", line);
-    }   
+    }
 }
+
+
 
 
 void app_main(void)
